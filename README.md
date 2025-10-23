@@ -1,184 +1,328 @@
-# Nexus Studio - React Version
+# Portfolio Website - Azahruddin
 
-A modern, premium development platform landing page built with React, featuring stunning animations and a sleek dark design.
+[![React](https://img.shields.io/badge/React-19.0-blue.svg)](https://reactjs.org/)
+[![Vite](https://img.shields.io/badge/Vite-6.0-646CFF.svg)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC.svg)](https://tailwindcss.com/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## Features
+A modern, high-performance portfolio website showcasing full-stack development projects and skills. Built with React 19, featuring smooth animations, interactive components, and a sleek dark design optimized for performance and user experience.
 
-- **Modern React Architecture**: Built with React 19 and modern hooks
-- **Smooth Animations**: Powered by Framer Motion for buttery-smooth transitions
-- **Responsive Design**: Tailwind CSS with mobile-first approach
-- **Interactive Elements**: Custom glow buttons, hover effects, and animated counters
-- **Performance Optimized**: Fast loading times and smooth scrolling
-- **TypeScript Ready**: Easy to migrate to TypeScript if needed
+## ✨ Features
 
-## Tech Stack
+- **🚀 Blazing Fast**: Built with Vite for instant hot module replacement and optimized production builds
+- **🎨 Modern Design**: Sleek dark theme with gradient effects and glass morphism
+- **✨ Smooth Animations**: Powered by Framer Motion with intersection observers
+- **📱 Fully Responsive**: Mobile-first design approach with Tailwind CSS
+- **🔐 Admin Dashboard**: Secure authentication for content management
+- **⚡ Performance Optimized**: Lazy loading, code splitting, and optimized assets
+- **♿ Accessible**: WCAG compliant with semantic HTML and ARIA labels
 
-- **React 19**: Latest version with modern hooks and features
-- **Vite**: Lightning-fast build tool and dev server
-- **Tailwind CSS**: Utility-first CSS framework for rapid styling
-- **Framer Motion**: Production-ready motion library for React
-- **Lucide React**: Beautiful, customizable icons
-- **PostCSS**: CSS preprocessing with autoprefixer
+## 🛠️ Tech Stack
 
-## Getting Started
+### Frontend
+- **React 19**: Latest features with modern hooks and concurrent rendering
+- **Vite**: Next-generation frontend tooling with lightning-fast HMR
+- **Tailwind CSS**: Utility-first CSS framework for rapid UI development
+- **Framer Motion**: Production-ready animation library
+- **Lucide React**: Beautiful, consistent icon library
+
+### Backend
+- **Node.js & Express**: RESTful API server
+- **MongoDB & Mongoose**: NoSQL database with ODM
+- **JWT Authentication**: Secure token-based authentication
+- **Bcrypt**: Password hashing and security
+
+### DevOps & Tools
+- **Git**: Version control
+- **ESLint**: Code quality and consistency
+- **PostCSS**: CSS processing and optimization
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ installed
-- npm or yarn package manager
+Before you begin, ensure you have the following installed:
+- **Node.js** (v18.0 or higher)
+- **npm** or **yarn** package manager
+- **MongoDB** (for backend functionality)
 
 ### Installation
 
-1. Clone the repository:
+1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
-   cd project
+   git clone https://github.com/azahruddin101/portfolio.git
+   cd portfolio
    ```
 
-2. Install dependencies:
+2. **Install frontend dependencies**
    ```bash
    npm install
    ```
 
-3. Start the development server:
+3. **Install backend dependencies**
+   ```bash
+   cd server
+   npm install
+   cd ..
+   ```
+
+4. **Configure environment variables**
+   
+   Create a `.env` file in the `server` directory:
+   ```env
+   PORT=5000
+   MONGODB_URI=your_mongodb_connection_string
+   JWT_SECRET=your_jwt_secret_key
+   NODE_ENV=development
+   ```
+
+5. **Start the development servers**
+   
+   Terminal 1 - Frontend:
    ```bash
    npm run dev
    ```
+   
+   Terminal 2 - Backend:
+   ```bash
+   cd server
+   npm start
+   ```
 
-4. Open your browser and navigate to the provided localhost URL (usually `http://localhost:5173`)
+6. **Access the application**
+   - Frontend: `http://localhost:5173`
+   - Backend API: `http://localhost:5000`
 
-### Build for Production
+## 📦 Build for Production
 
 ```bash
+# Build frontend
+npm run build
+
+# Preview production build
+npm run preview
+
+# Build backend (if needed)
+cd server
 npm run build
 ```
 
-The production-ready files will be generated in the `dist` folder.
+The optimized production files will be generated in the `dist` folder.
 
-## Project Structure
+## 📁 Project Structure
 
 ```
-src/
-├── components/           # React components
-│   ├── Header.jsx       # Navigation header
-│   ├── Hero.jsx         # Hero section with call-to-action
-│   ├── IDESection.jsx   # Interactive IDE demonstration
-│   ├── SuccessStories.jsx # Customer testimonials
-│   ├── Features.jsx     # Feature showcase
-│   ├── CTA.jsx          # Call-to-action section
-│   ├── Footer.jsx       # Footer with links
-│   └── GlowButton.jsx   # Custom animated button
-├── App.jsx              # Main app component
-├── main.jsx             # App entry point
-└── index.css            # Global styles and Tailwind imports
+portfolio/
+├── public/                  # Static assets
+│   ├── me.jpeg             # Profile image
+│   ├── Azahruddin.pdf      # Resume
+│   └── _redirects          # Netlify redirects
+├── src/
+│   ├── components/         # React components
+│   │   ├── Header.jsx      # Navigation header with glass effect
+│   │   ├── Hero.jsx        # Hero section with profile
+│   │   ├── IDESection.jsx  # Interactive IDE showcase
+│   │   ├── SuccessStories.jsx  # Testimonials & stats
+│   │   ├── Features.jsx    # Feature highlights
+│   │   ├── CTA.jsx         # Call-to-action section
+│   │   ├── Footer.jsx      # Footer with social links
+│   │   ├── GlowButton.jsx  # Custom animated button
+│   │   ├── Dashboard.jsx   # Admin dashboard
+│   │   ├── Login.jsx       # Authentication
+│   │   ├── ProjectForm.jsx # Project management
+│   │   └── SkillForm.jsx   # Skills management
+│   ├── contexts/
+│   │   └── AuthContext.jsx # Authentication context
+│   ├── utils/
+│   │   └── scroll.js       # Smooth scroll utilities
+│   ├── assets/             # Images and media
+│   ├── App.jsx             # Main app component
+│   ├── main.jsx            # Entry point
+│   └── index.css           # Global styles
+├── server/                 # Backend API
+│   ├── models/             # Mongoose models
+│   │   ├── User.js
+│   │   ├── Project.js
+│   │   └── Skill.js
+│   ├── routes/             # API routes
+│   │   ├── auth.js
+│   │   ├── projects.js
+│   │   └── skills.js
+│   ├── middleware/
+│   │   └── auth.js         # JWT authentication
+│   ├── seed.js             # Database seeding
+│   └── server.js           # Express server
+└── package.json
 ```
 
-## Key Components
+## 🎯 Key Features
 
-### Header
-- Fixed navigation with glass morphism effect
-- Mobile-responsive hamburger menu
-- Smooth scroll animations
+### Interactive Hero Section
+- Dynamic profile image with smooth animations
+- Gradient text effects with glass morphism
+- Mouse-tracking glow button with custom effects
+- Responsive layout adapting to all screen sizes
 
-### Hero Section
-- Eye-catching gradient text
-- Animated call-to-action buttons
-- Custom glow button with mouse tracking
+### Admin Dashboard
+- Secure JWT-based authentication
+- Project management (Create, Read, Update, Delete)
+- Skills management with category organization
+- Protected routes with context-based state management
 
-### IDE Section
-- Animated code typing simulation
-- File explorer with hover effects
-- Live terminal output simulation
+### Animated IDE Section
+- Real-time code typing simulation
+- Interactive file explorer with syntax highlighting
+- Live terminal output with color coding
 - Performance metrics dashboard
 
-### Success Stories
-- Animated counter statistics
-- Hover effects on testimonial cards
-- Intersection observer animations
+### Success Stories & Testimonials
+- Animated counter statistics with intersection observer
+- Client testimonials with hover effects
+- Staggered animation timing for visual appeal
 
-### Features Grid
-- Six key feature highlights
-- Animated icons and descriptions
-- Staggered animation timing
+### Features Showcase
+- Six key feature highlights with icons
+- Smooth entrance animations on scroll
+- Hover effects with transform and glow
 
-## Animations
+## 🎨 Customization
 
-The website features several types of animations:
+### Theme Colors
+The design uses a carefully crafted color palette:
 
-1. **Page Load Animations**: Fade-in and slide-up effects on scroll
-2. **Hover Effects**: Interactive cards with transform and glow effects
-3. **Typing Animation**: Simulated code typing in the IDE section
-4. **Counter Animation**: Animated statistics with easing functions
-5. **Button Effects**: Glow button with mouse position tracking
+```css
+/* Primary Colors */
+--primary-blue: #3B82F6 to #2563EB
+--accent-cyan: #06B6D4 to #0891B2
+--background: #000000
+--text-primary: #FFFFFF
+--text-secondary: rgba(255, 255, 255, 0.6)
 
-## Customization
+/* Gradients */
+--gradient-primary: linear-gradient(to right, #3B82F6, #2563EB)
+--gradient-accent: linear-gradient(to right, #06B6D4, #0891B2)
+--gradient-mixed: linear-gradient(to right, #3B82F6, #06B6D4)
+```
 
-### Colors
-The color scheme uses Tailwind's color palette with custom CSS variables. Main colors:
-- Primary: Blue gradient (`from-blue-400 to-blue-600`)
-- Accent: Cyan (`cyan-400`, `cyan-500`)
-- Background: Black with white/10 overlays
-- Text: White with various opacity levels
-
-### Fonts
-Multiple Google Fonts are included:
-- SF Pro Display/Text (primary)
-- Geist, Roboto, Montserrat, Poppins
-- Various serif and monospace options
+### Typography
+Multiple premium fonts included via Google Fonts:
+- **Primary**: SF Pro Display/Text
+- **Alternatives**: Geist, Inter, Roboto, Montserrat, Poppins
+- **Code**: JetBrains Mono, Fira Code
 
 ### Animation Timing
-Animation delays are staggered using Tailwind classes:
-- `stagger-1`: 0.2s delay
-- `stagger-2`: 0.4s delay
-- `stagger-3`: 0.6s delay
-- etc.
+Customize animation delays in `tailwind.config.js`:
+```js
+animation: {
+  'fade-in': 'fadeIn 0.6s ease-out',
+  'slide-up': 'slideUp 0.8s ease-out',
+  'glow': 'glow 2s ease-in-out infinite',
+}
+```
 
-## Performance Optimizations
+## 🔌 API Endpoints
 
-- Lazy loading of images
-- Optimized animations with `transform` and `opacity`
-- Intersection Observer for scroll-triggered animations
-- Efficient re-renders with React hooks
-- Minimal bundle size with tree-shaking
+### Authentication
+```
+POST   /api/auth/register    # Register new admin user
+POST   /api/auth/login       # Login and get JWT token
+GET    /api/auth/me          # Get current user (protected)
+```
 
-## Browser Support
+### Projects
+```
+GET    /api/projects         # Get all projects
+GET    /api/projects/:id     # Get single project
+POST   /api/projects         # Create project (protected)
+PUT    /api/projects/:id     # Update project (protected)
+DELETE /api/projects/:id     # Delete project (protected)
+```
 
-- Modern browsers supporting ES2020+
-- Chrome 88+
-- Firefox 85+
-- Safari 14+
-- Edge 88+
+### Skills
+```
+GET    /api/skills           # Get all skills
+POST   /api/skills           # Create skill (protected)
+PUT    /api/skills/:id       # Update skill (protected)
+DELETE /api/skills/:id       # Delete skill (protected)
+```
 
-## Contributing
+## ⚡ Performance Optimizations
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+- **Code Splitting**: Dynamic imports for route-based splitting
+- **Lazy Loading**: Images and components loaded on demand
+- **Optimized Animations**: Using `transform` and `opacity` for GPU acceleration
+- **Intersection Observer**: Animations triggered only when visible
+- **Tree Shaking**: Unused code automatically removed in production
+- **Asset Optimization**: Images compressed and served in modern formats
+- **Caching Strategy**: Proper cache headers for static assets
 
-## License
+## 🌐 Browser Support
 
-MIT License - feel free to use this for your own projects!
+| Browser | Version |
+|---------|---------|
+| Chrome  | 88+     |
+| Firefox | 85+     |
+| Safari  | 14+     |
+| Edge    | 88+     |
+| Opera   | 74+     |
 
-## Credits
+## 📱 Responsive Breakpoints
 
-- Design inspiration from premium development platforms
-- Icons by Lucide React
-- Animations powered by Framer Motion
-- Built with love using React and Tailwind CSS+ Vite
+```
+sm:  640px   # Small devices (landscape phones)
+md:  768px   # Medium devices (tablets)
+lg:  1024px  # Large devices (desktops)
+xl:  1280px  # Extra large devices
+2xl: 1536px  # 2X large devices
+```
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 🤝 Contributing
 
-Currently, two official plugins are available:
+Contributions are welcome! Please follow these steps:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. **Fork the repository**
+2. **Create a feature branch**
+   ```bash
+   git checkout -b feature/AmazingFeature
+   ```
+3. **Commit your changes**
+   ```bash
+   git commit -m 'Add some AmazingFeature'
+   ```
+4. **Push to the branch**
+   ```bash
+   git push origin feature/AmazingFeature
+   ```
+5. **Open a Pull Request**
 
-## React Compiler
+Please ensure your code follows the existing style and includes appropriate tests.
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📄 License
 
-## Expanding the ESLint configuration
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 👤 Author
+
+**Azahruddin**
+- Portfolio: [Your Portfolio URL]
+- GitHub: [@azahruddin101](https://github.com/azahruddin101)
+- LinkedIn: [Your LinkedIn]
+
+## 🙏 Acknowledgments
+
+- Design inspiration from modern portfolio websites
+- Icons provided by [Lucide React](https://lucide.dev/)
+- Animations powered by [Framer Motion](https://www.framer.com/motion/)
+- UI components styled with [Tailwind CSS](https://tailwindcss.com/)
+
+## 📞 Support
+
+For support, email your-email@example.com or open an issue in the repository.
+
+---
+
+<div align="center">
+  <strong>⭐ Star this repository if you found it helpful!</strong>
+  <br>
+  Made with ❤️ by Azahruddin
+</div>
