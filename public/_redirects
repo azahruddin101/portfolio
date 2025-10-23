@@ -1,0 +1,5 @@
+# Netlify redirects file
+/*    /index.html   200
+
+# Force PDF to be downloadable
+/Azahruddin.pdf    /Azahruddin.pdf    200
