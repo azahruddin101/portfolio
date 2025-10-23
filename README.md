@@ -13,29 +13,19 @@ A modern, high-performance portfolio website showcasing full-stack development p
 - **🎨 Modern Design**: Sleek dark theme with gradient effects and glass morphism
 - **✨ Smooth Animations**: Powered by Framer Motion with intersection observers
 - **📱 Fully Responsive**: Mobile-first design approach with Tailwind CSS
-- **🔐 Admin Dashboard**: Secure authentication for content management
 - **⚡ Performance Optimized**: Lazy loading, code splitting, and optimized assets
 - **♿ Accessible**: WCAG compliant with semantic HTML and ARIA labels
+- **🎯 Interactive Components**: Custom glow buttons, animated IDE section, and smooth scrolling
 
 ## 🛠️ Tech Stack
 
-### Frontend
 - **React 19**: Latest features with modern hooks and concurrent rendering
 - **Vite**: Next-generation frontend tooling with lightning-fast HMR
 - **Tailwind CSS**: Utility-first CSS framework for rapid UI development
-- **Framer Motion**: Production-ready animation library
+- **Framer Motion**: Production-ready animation library for smooth transitions
 - **Lucide React**: Beautiful, consistent icon library
-
-### Backend
-- **Node.js & Express**: RESTful API server
-- **MongoDB & Mongoose**: NoSQL database with ODM
-- **JWT Authentication**: Secure token-based authentication
-- **Bcrypt**: Password hashing and security
-
-### DevOps & Tools
-- **Git**: Version control
-- **ESLint**: Code quality and consistency
 - **PostCSS**: CSS processing and optimization
+- **ESLint**: Code quality and consistency
 
 ## 🚀 Getting Started
 
@@ -44,7 +34,6 @@ A modern, high-performance portfolio website showcasing full-stack development p
 Before you begin, ensure you have the following installed:
 - **Node.js** (v18.0 or higher)
 - **npm** or **yarn** package manager
-- **MongoDB** (for backend functionality)
 
 ### Installation
 
@@ -54,60 +43,30 @@ Before you begin, ensure you have the following installed:
    cd portfolio
    ```
 
-2. **Install frontend dependencies**
+2. **Install dependencies**
    ```bash
    npm install
    ```
 
-3. **Install backend dependencies**
-   ```bash
-   cd server
-   npm install
-   cd ..
-   ```
-
-4. **Configure environment variables**
-   
-   Create a `.env` file in the `server` directory:
-   ```env
-   PORT=5000
-   MONGODB_URI=your_mongodb_connection_string
-   JWT_SECRET=your_jwt_secret_key
-   NODE_ENV=development
-   ```
-
-5. **Start the development servers**
-   
-   Terminal 1 - Frontend:
+3. **Start the development server**
    ```bash
    npm run dev
    ```
-   
-   Terminal 2 - Backend:
-   ```bash
-   cd server
-   npm start
-   ```
 
-6. **Access the application**
-   - Frontend: `http://localhost:5173`
-   - Backend API: `http://localhost:5000`
+4. **Access the application**
+   - Open your browser and navigate to `http://localhost:5173`
 
 ## 📦 Build for Production
 
 ```bash
-# Build frontend
+# Build for production
 npm run build
 
-# Preview production build
+# Preview production build locally
 npm run preview
-
-# Build backend (if needed)
-cd server
-npm run build
 ```
 
-The optimized production files will be generated in the `dist` folder.
+The optimized production files will be generated in the `dist` folder, ready for deployment.
 
 ## 📁 Project Structure
 
@@ -126,33 +85,19 @@ portfolio/
 │   │   ├── Features.jsx    # Feature highlights
 │   │   ├── CTA.jsx         # Call-to-action section
 │   │   ├── Footer.jsx      # Footer with social links
-│   │   ├── GlowButton.jsx  # Custom animated button
-│   │   ├── Dashboard.jsx   # Admin dashboard
-│   │   ├── Login.jsx       # Authentication
-│   │   ├── ProjectForm.jsx # Project management
-│   │   └── SkillForm.jsx   # Skills management
-│   ├── contexts/
-│   │   └── AuthContext.jsx # Authentication context
+│   │   └── GlowButton.jsx  # Custom animated button
 │   ├── utils/
 │   │   └── scroll.js       # Smooth scroll utilities
 │   ├── assets/             # Images and media
 │   ├── App.jsx             # Main app component
 │   ├── main.jsx            # Entry point
 │   └── index.css           # Global styles
-├── server/                 # Backend API
-│   ├── models/             # Mongoose models
-│   │   ├── User.js
-│   │   ├── Project.js
-│   │   └── Skill.js
-│   ├── routes/             # API routes
-│   │   ├── auth.js
-│   │   ├── projects.js
-│   │   └── skills.js
-│   ├── middleware/
-│   │   └── auth.js         # JWT authentication
-│   ├── seed.js             # Database seeding
-│   └── server.js           # Express server
-└── package.json
+├── .gitignore              # Git ignore rules
+├── package.json            # Dependencies and scripts
+├── vite.config.js          # Vite configuration
+├── tailwind.config.js      # Tailwind CSS configuration
+├── postcss.config.js       # PostCSS configuration
+└── eslint.config.js        # ESLint configuration
 ```
 
 ## 🎯 Key Features
@@ -162,28 +107,26 @@ portfolio/
 - Gradient text effects with glass morphism
 - Mouse-tracking glow button with custom effects
 - Responsive layout adapting to all screen sizes
-
-### Admin Dashboard
-- Secure JWT-based authentication
-- Project management (Create, Read, Update, Delete)
-- Skills management with category organization
-- Protected routes with context-based state management
+- Downloadable resume functionality
 
 ### Animated IDE Section
 - Real-time code typing simulation
 - Interactive file explorer with syntax highlighting
 - Live terminal output with color coding
 - Performance metrics dashboard
+- Fully responsive design
 
 ### Success Stories & Testimonials
 - Animated counter statistics with intersection observer
 - Client testimonials with hover effects
 - Staggered animation timing for visual appeal
+- Real project highlights
 
 ### Features Showcase
 - Six key feature highlights with icons
 - Smooth entrance animations on scroll
 - Hover effects with transform and glow
+- Modern card-based design
 
 ## 🎨 Customization
 
@@ -220,30 +163,26 @@ animation: {
 }
 ```
 
-## 🔌 API Endpoints
+## � Deployment
 
-### Authentication
-```
-POST   /api/auth/register    # Register new admin user
-POST   /api/auth/login       # Login and get JWT token
-GET    /api/auth/me          # Get current user (protected)
-```
+This project is optimized for deployment on modern hosting platforms:
 
-### Projects
-```
-GET    /api/projects         # Get all projects
-GET    /api/projects/:id     # Get single project
-POST   /api/projects         # Create project (protected)
-PUT    /api/projects/:id     # Update project (protected)
-DELETE /api/projects/:id     # Delete project (protected)
-```
+### Netlify
+1. Connect your GitHub repository
+2. Set build command: `npm run build`
+3. Set publish directory: `dist`
+4. Add `_redirects` file (already included in `public` folder)
 
-### Skills
-```
-GET    /api/skills           # Get all skills
-POST   /api/skills           # Create skill (protected)
-PUT    /api/skills/:id       # Update skill (protected)
-DELETE /api/skills/:id       # Delete skill (protected)
+### Vercel
+1. Import your GitHub repository
+2. Framework preset: Vite
+3. Build command: `npm run build`
+4. Output directory: `dist`
+
+### GitHub Pages
+```bash
+npm run build
+# Deploy the dist folder to gh-pages branch
 ```
 
 ## ⚡ Performance Optimizations
@@ -317,7 +256,11 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Support
 
-For support, email your-email@example.com or open an issue in the repository.
+For support, open an issue in the repository or reach out via social media.
+
+## 🔗 Live Demo
+
+[View Live Portfolio](https://your-portfolio-url.netlify.app) <!-- Update with your actual URL -->
 
 ---
 
