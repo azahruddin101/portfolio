@@ -13,7 +13,7 @@ const Footer = () => {
               <span className="text-xl font-semibold sf-pro-display">Azahruddin Mohammad Hassan</span>
             </div>
             <p className="text-white/60 mb-6 max-w-md">
-              Frontend Developer specializing in React.js and modern web technologies. Passionate about creating exceptional user experiences and scalable applications.
+              Fullstack Developer specializing in React.js, Node.js, and modern web technologies. Passionate about creating exceptional user experiences and scalable applications.
             </p>
             <div className="space-y-2 mb-6">
               <div className="flex items-center gap-3 text-white/50">
@@ -43,26 +43,29 @@ const Footer = () => {
               />
             </div>
           </div>
+          <div className='hidden lg:block'>
           
           <FooterColumn 
             title="Technical Skills"
             links={[
               { name: "React.js & JavaScript", href: "#skills" },
               { name: "Node.js & Express", href: "#skills" },
-              { name: "MySQL & Databases", href: "#skills" },
+              { name: "MongoDB Database", href: "#skills" },
               { name: "Tailwind CSS & UI", href: "#skills" }
             ]}
           />
-          
-          <FooterColumn 
+          </div>
+          <div className='hidden lg:block'>
+            <FooterColumn 
             title="Featured Projects"
             links={[
               { name: "Arsved.com", href: "#projects" },
               { name: "AI News Portal", href: "#projects" },
-              { name: "HRMS Dashboard", href: "#projects" },
+              { name: "Build My CV", href: "#projects" },
               { name: "View All Projects", href: "#projects" }
             ]}
           />
+          </div>
         </div>
         
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/10">
