@@ -15,11 +15,11 @@ const CTA = () => {
   }
 
   const handleEmailContact = () => {
-    window.location.href = 'mailto:azahruddin@example.com?subject=Let\'s work together!'
+    window.location.href = 'mailto:azhruddin986@gmail.com?subject=Let\'s work together!'
   }
 
   const handleWhatsApp = () => {
-    window.open('https://wa.me/yourphonenumber?text=Hi Azahruddin, I\'d like to discuss a project with you!', '_blank')
+    window.open('https://wa.me/6389655708?text=Hi Azahruddin, I\'d like to discuss a project with you!', '_blank')
   }
 
   return (
