@@ -31,34 +31,379 @@ const IDESection = () => {
 
   // Fetch skills from API
   useEffect(() => {
-    fetchSkills()
+    loadStaticSkills()
   }, [])
 
-  const fetchSkills = async () => {
-    try {
-      const response = await fetch('http://localhost:5000/api/skills')
-      if (response.ok) {
-        const data = await response.json()
-        setSkills(data.data)
-        
-        // Build fileContents object from API data
-        const contents = {}
-        data.data.forEach(skill => {
-          contents[skill.fileName] = skill.content
-        })
-        setFileContents(contents)
+  const loadStaticSkills = () => {
+    const staticSkills = [
+      {
+        fileName: 'React.jsx',
+        category: 'frontend',
+        content: `import React from 'react'
+import { motion } from 'framer-motion'
 
-        // Set first skill as active if available
-        if (data.data.length > 0 && data.data[0].fileName) {
-          setActiveFile(data.data[0].fileName)
-          setOpenTabs([data.data[0].fileName])
-        }
-      }
-    } catch (error) {
-      console.error('Error fetching skills:', error)
-    } finally {
-      setLoading(false)
+const MySkills = () => {
+  return (
+    <div className="skills-container">
+      <h2>Frontend Development</h2>
+      <ul>
+        <li>⚛️ React.js - Building dynamic UIs</li>
+        <li>🎨 Tailwind CSS - Utility-first styling</li>
+        <li>📱 Responsive Design</li>
+        <li>🎭 Framer Motion - Animations</li>
+      </ul>
+    </div>
+  )
+}
+
+export default MySkills`
+      },
+      {
+        fileName: 'JavaScript.js',
+        category: 'frontend',
+        content: `// JavaScript Expertise
+const skills = {
+  es6Plus: true,
+  async: 'await',
+  frameworks: ['React', 'Vue', 'Next.js'],
+  
+  modernJS() {
+    return 'Arrow functions, destructuring, spread operator'
+  },
+  
+  async fetchData() {
+    const response = await fetch('/api/data')
+    return response.json()
+  }
+}
+
+export default skills`
+      },
+      {
+        fileName: 'TailwindCSS.css',
+        category: 'frontend',
+        content: `/* Tailwind CSS Skills */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom utility classes */
+.glass-effect {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-cyan-400 to-blue-500;
+  @apply bg-clip-text text-transparent;
+}`
+      },
+      {
+        fileName: 'HTML5.html',
+        category: 'frontend',
+        content: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semantic HTML5</title>
+</head>
+<body>
+  <header>
+    <nav><!-- Navigation --></nav>
+  </header>
+  
+  <main>
+    <section>
+      <article>
+        <!-- Content with semantic tags -->
+      </article>
+    </section>
+  </main>
+  
+  <footer>
+    <!-- Footer content -->
+  </footer>
+</body>
+</html>`
+      },
+      {
+        fileName: 'CSS3.css',
+        category: 'frontend',
+        content: `/* CSS3 Advanced Features */
+:root {
+  --primary-color: #3b82f6;
+  --secondary-color: #06b6d4;
+}
+
+.modern-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.glass-card {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-8px);
+}`
+      },
+      {
+        fileName: 'MaterialUI.jsx',
+        category: 'frontend',
+        content: `import React from 'react'
+import { Button, Card, CardContent } from '@mui/material'
+import { styled } from '@mui/material/styles'
+
+const StyledCard = styled(Card)(({ theme }) => ({
+  background: 'rgba(255, 255, 255, 0.1)',
+  backdropFilter: 'blur(10px)',
+  borderRadius: theme.spacing(2),
+}))
+
+const MyComponent = () => {
+  return (
+    <StyledCard>
+      <CardContent>
+        <Button variant="contained" color="primary">
+          Material-UI Components
+        </Button>
+      </CardContent>
+    </StyledCard>
+  )
+}
+
+export default MyComponent`
+      },
+      {
+        fileName: 'FramerMotion.jsx',
+        category: 'frontend',
+        content: `import { motion } from 'framer-motion'
+
+const AnimatedComponent = () => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 50 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
+    >
+      <h2>Smooth Animations</h2>
+      <p>Creating engaging user experiences</p>
+    </motion.div>
+  )
+}
+
+export default AnimatedComponent`
+      },
+      {
+        fileName: 'Node.js',
+        category: 'backend',
+        content: `// Node.js & Express Backend
+const express = require('express')
+const app = express()
+
+// Middleware
+app.use(express.json())
+app.use(cors())
+
+// RESTful API endpoints
+app.get('/api/skills', (req, res) => {
+  res.json({ 
+    success: true, 
+    data: skills 
+  })
+})
+
+app.post('/api/projects', (req, res) => {
+  // Create new project
+  res.status(201).json({ success: true })
+})
+
+app.listen(5000, () => {
+  console.log('Server running on port 5000')
+})`
+      },
+      {
+        fileName: 'MongoDB.js',
+        category: 'backend',
+        content: `// MongoDB Database Skills
+const mongoose = require('mongoose')
+
+// Schema definition
+const ProjectSchema = new mongoose.Schema({
+  title: { type: String, required: true },
+  description: String,
+  technologies: [String],
+  githubUrl: String,
+  liveUrl: String,
+  createdAt: { type: Date, default: Date.now }
+})
+
+const Project = mongoose.model('Project', ProjectSchema)
+
+// Database operations
+async function getProjects() {
+  return await Project.find().sort({ createdAt: -1 })
+}
+
+module.exports = { Project, getProjects }`
+      },
+      {
+        fileName: 'Express.js',
+        category: 'backend',
+        content: `// Express.js API Routes
+const express = require('express')
+const router = express.Router()
+
+// Middleware
+router.use(express.json())
+
+// GET all items
+router.get('/', async (req, res) => {
+  try {
+    const items = await Item.find()
+    res.json(items)
+  } catch (error) {
+    res.status(500).json({ error: error.message })
+  }
+})
+
+// POST new item
+router.post('/', async (req, res) => {
+  try {
+    const item = new Item(req.body)
+    await item.save()
+    res.status(201).json(item)
+  } catch (error) {
+    res.status(400).json({ error: error.message })
+  }
+})
+
+module.exports = router`
+      },
+      {
+        fileName: 'Git.md',
+        category: 'tools',
+        content: `# Git Version Control
+
+## Common Commands
+\`\`\`bash
+git init
+git add .
+git commit -m "message"
+git push origin main
+\`\`\`
+
+## Branching
+\`\`\`bash
+git checkout -b feature-branch
+git merge feature-branch
+\`\`\`
+
+## Workflow
+- Feature branches
+- Pull requests
+- Code reviews
+- Continuous integration`
+      },
+      {
+        fileName: 'about.md',
+        category: 'tools',
+        content: `# About My Skills
+
+## Frontend Technologies
+- React.js for building modern UIs
+- Tailwind CSS for rapid styling
+- Framer Motion for smooth animations
+- Material-UI components
+- Responsive design principles
+
+## Backend Technologies
+- Node.js & Express.js
+- MongoDB database
+- RESTful API design
+- Authentication & Authorization
+
+## Tools & Workflow
+- Git version control
+- VS Code
+- Postman for API testing
+- Deployment on Vercel/Netlify`
+      },
+      {
+        fileName: 'experience.json',
+        category: 'tools',
+        content: `{
+  "experience": [
+    {
+      "role": "Fullstack Developer",
+      "description": "Building scalable web applications",
+      "technologies": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Tailwind CSS"
+      ]
     }
+  ],
+  "projects": [
+    {
+      "name": "Healthcare Platform",
+      "description": "Connecting patients with doctors",
+      "tech": ["React", "Express", "MongoDB"]
+    },
+    {
+      "name": "AI News Portal",
+      "description": "AI-powered news aggregation",
+      "tech": ["React", "Next.js", "OpenAI"]
+    }
+  ]
+}`
+      },
+      {
+        fileName: 'project.json',
+        category: 'tools',
+        content: `{
+  "name": "azahruddin-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio website",
+  "dependencies": {
+    "react": "^18.2.0",
+    "framer-motion": "^10.0.0",
+    "tailwindcss": "^3.3.0",
+    "lucide-react": "^0.263.1"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}`
+      }
+    ]
+
+    setSkills(staticSkills)
+    
+    const contents = {}
+    staticSkills.forEach(skill => {
+      contents[skill.fileName] = skill.content
+    })
+    setFileContents(contents)
+
+    if (staticSkills.length > 0) {
+      setActiveFile(staticSkills[0].fileName)
+      setOpenTabs([staticSkills[0].fileName])
+    }
+    
+    setLoading(false)
   }
 
   // Toggle folder open/closed state
@@ -470,9 +815,30 @@ const IDESection = () => {
   }
 
   // Use API data if available, fallback to default content
-  const currentFileContent = (Object.keys(fileContents).length > 0 ? fileContents : defaultFileContents)[activeFile] || 
-    (Object.keys(fileContents).length > 0 ? fileContents : defaultFileContents)['React.jsx'] ||
-    [{ line: 1, content: '// Loading...', delay: 0 }]
+  const getRawContent = () => {
+    const content = (Object.keys(fileContents).length > 0 ? fileContents : defaultFileContents)[activeFile] || 
+      (Object.keys(fileContents).length > 0 ? fileContents : defaultFileContents)['React.jsx']
+    
+    // If content is already an array (from defaultFileContents), return it
+    if (Array.isArray(content)) {
+      return content
+    }
+    
+    // If content is a string (from static data), convert it to array format
+    if (typeof content === 'string') {
+      const lines = content.split('\n')
+      return lines.map((lineContent, index) => ({
+        line: index + 1,
+        content: lineContent,
+        delay: index * 100
+      }))
+    }
+    
+    // Fallback
+    return [{ line: 1, content: '// Loading...', delay: 0 }]
+  }
+
+  const currentFileContent = getRawContent()
 
   useEffect(() => {
     const interval = setInterval(() => {
